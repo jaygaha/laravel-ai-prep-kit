@@ -1,0 +1,68 @@
+name: AI Prep Kit Check
+
+on:
+  workflow_call:
+    inputs:
+      php-version:
+        description: 'PHP version to use'
+        required: false
+        type: string
+        default: '8.3'
+      min-score:
+        description: 'Minimum AI readiness score (0-100)'
+        required: false
+        type: number
+        default: 50
+      report-format:
+        description: 'Report format: html, json'
+        required: false
+        type: string
+        default: 'json'
+
+jobs:
+  ai-prep-audit:
+    name: AI Readiness Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ inputs.php-version }}
+          extensions: mbstring, xml, ctype, json, tokenizer
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Run AI Prep Kit audit
+        id: audit
+        run: |
+          php artisan ai:prep --audit --format=${{ inputs.report-format }}
+          echo "audit_complete=true" >> $GITHUB_OUTPUT
+
+      - name: Check minimum score
+        if: inputs.report-format == 'json'
+        run: |
+          REPORT_PATH=$(find storage/ai-prep-kit -name "*.json" -type f | head -1)
+          if [ -z "$REPORT_PATH" ]; then
+            echo "::warning::No JSON report found — skipping score check"
+            exit 0
+          fi
+          SCORE=$(php -r "echo json_decode(file_get_contents('$REPORT_PATH'))->overall_score ?? 0;")
+          echo "AI Readiness Score: $SCORE / 100 (minimum: ${{ inputs.min-score }})"
+          if [ "$SCORE" -lt "${{ inputs.min-score }}" ]; then
+            echo "::error::AI readiness score $SCORE is below minimum ${{ inputs.min-score }}"
+            exit 1
+          fi
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-prep-report
+          path: storage/ai-prep-kit/
+          retention-days: 30

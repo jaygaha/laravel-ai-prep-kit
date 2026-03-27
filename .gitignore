@@ -1,0 +1,16 @@
+/vendor/
+/node_modules/
+.phpunit.result.cache
+.phpunit.cache/
+phpstan.neon
+*.cache
+.idea/
+.vscode/
+.DS_Store
+composer.lock
+
+/.claude
+/docs
+CLAUDE.md
+IMPLEMENTATION_PLAN.md
+requirements.pdf

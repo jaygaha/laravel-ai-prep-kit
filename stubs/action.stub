@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+{{ imports }}
+
+class {{ class }}
+{
+    /**
+     * Execute the action.
+     *
+     * @return mixed
+     */
+    public function execute({{ parameters }})
+    {
+        // TODO: Implement action logic extracted from {{ source }}
+    }
+}

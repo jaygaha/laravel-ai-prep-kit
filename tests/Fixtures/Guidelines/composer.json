@@ -1,0 +1,12 @@
+{
+    "name": "test/laravel-app",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^11.0"
+    },
+    "require-dev": {
+        "laravel/horizon": "^5.0",
+        "laravel/sanctum": "^4.0",
+        "pestphp/pest": "^3.0"
+    }
+}
