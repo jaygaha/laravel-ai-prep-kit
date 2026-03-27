@@ -1,0 +1,75 @@
+{
+    "name": "jaygaha/laravel-ai-prep-kit",
+    "description": "Audit, optimize, and prepare Laravel codebases for seamless AI agent integration",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "ai",
+        "audit",
+        "code-quality",
+        "static-analysis",
+        "prep-kit"
+    ],
+    "homepage": "https://github.com/jaygaha/laravel-ai-prep-kit",
+    "authors": [
+        {
+            "name": "Jay Gaha",
+            "email": "jaygaha@gmail.com",
+            "homepage": "https://jaygaha.com.np",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/jaygaha/laravel-ai-prep-kit/issues",
+        "source": "https://github.com/jaygaha/laravel-ai-prep-kit"
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^11.0|^12.0",
+        "illuminate/console": "^11.0|^12.0",
+        "nikic/php-parser": "^5.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0"
+    },
+    "suggest": {
+        "rector/rector": "Required for PHPDoc and strong type refactoring (^2.0)",
+        "spatie/laravel-data": "Required for DTO auto-generation (^4.0)"
+    },
+    "autoload": {
+        "psr-4": {
+            "JayGaha\\AiPrepKit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "JayGaha\\AiPrepKit\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "JayGaha\\AiPrepKit\\AiPrepKitServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "lint": "vendor/bin/pint --test",
+        "fix": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
